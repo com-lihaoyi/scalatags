@@ -567,6 +567,13 @@ class ExampleTests[Builder, Output <: FragT, FragT](bundle: Bundle[Builder, Outp
     """
     )
 
+    test("customCssProperties") {
+      assert(css("--pri-color").jsName == "--pri-color")
+      strCheck(
+        div(css("--pri-color") := "red"),
+        """<div style="--pri-color: red;"></div>"""
+      )
+    }
     test("customTagNames") - strCheck({
       html(
         head(
