@@ -25,6 +25,21 @@ object DomTests extends TestSuite{
         assert(pElem.textContent == "1wtfbbq")
       }
 
+      test("elementTypes"){
+        // The type ascriptions are the point of this test: without explicit types on
+        // the overriding members, Scala 3 infers the less specific inherited type
+        val heading: dom.html.Heading = h1("Title").render
+        val obj: dom.html.Object = `object`.render
+        val section: dom.html.Element = scalatags.JsDom.tags2.section.render
+        val circle: dom.svg.Circle = scalatags.JsDom.svgTags.circle.render
+        assert(
+          heading.tagName.toLowerCase == "h1",
+          obj.tagName.toLowerCase == "object",
+          section.tagName.toLowerCase == "section",
+          circle.tagName.toLowerCase == "circle"
+        )
+      }
+
       test("attributes"){
         val url = "https://www.google.com/"
         val elem = a(
